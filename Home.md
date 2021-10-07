@@ -1,4 +1,4 @@
-# Welcome to the WeBot wiki!
+# WeBot
 
 ## Development plan
 
@@ -33,6 +33,22 @@
 - QA - quality assurance of code and infrastructure
 - Chat update - receiving a new message and adding it to the database
 - Bot - an automated tool that is added to the telegram chat and publishes a link to the web interface with messages from the chat
+
+### Technical Stack
+
+- [Azure](https://azure.microsoft.com/) hosting server
+- [AWS SQS](https://aws.amazon.com/ru/sqs/) queue service
+- [Python](https://www.python.org/) programming language
+- [Flask](https://flask.palletsprojects.com/en/2.0.x/) web framework
+- [Docker](https://docs.docker.com/desktop/) container runtime
+- [Docker-Compose](https://docs.docker.com/compose/) container orchestrator
+- [Pytest](https://pytest.org/) testing library
+- [MongoDB](https://www.mongodb.com/) database
+- [Bootstrap](https://getbootstrap.com/) css framework
+- [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) programming language
+- [Telegram](https://telegram.org/) messaging platform for bot
+- [SonarQube](https://www.sonarqube.org/) code style and errors checker
+- [Flake8](https://gitlab.com/pycqa/flake8) code style and errors checker (with github actions integration)
 
 ### Requirement Analysis and Specifications
 
@@ -86,6 +102,41 @@
 ![1](https://i.ibb.co/1sMw7wT/screen01.jpg)
 ![2](https://i.ibb.co/Tbv0j0K/screen02.jpg)
 
+### Installation and run
+
+To run, pull this repository and create two `.env` files in `api/` and `bot/` directory:
+
+```bash
+api/.env
+AWS_ACCESS_KEY_ID=<>
+AWS_SECRET_ACCESS_KEY=<>
+REGION_NAME=<>
+QUEUE_NAME_IN=<>
+QUEUE_NAME_OUT=<>
+MONGODB_URL=<>
+```
+
+```bash
+bot/.env
+AWS_ACCESS_KEY_ID=<>
+AWS_SECRET_ACCESS_KEY=<>
+REGION_NAME=<>
+API_ID=<>
+API_HASH=<>
+```
+
+Then you can build Docker Images:
+
+```bash
+docker-compose build
+```
+
+And finally start instances (by default backend listen on port `51212`, but you have access to `docker-compose.yml` file):
+
+```bash
+docker-compose up -d
+```
+
 ### Software Development Plan
 
 | Status        | **Inception Phase**    |                         |                    |                                                                                                                                   |                                                                                                                                        |
@@ -120,3 +171,10 @@
 | Alpha     | 31/08/2021 - 06/09/2021 | **Done**      |
 | Beta      | 18/09/2021 - 25/09/2021 | **Done**      |
 | Gamma     | 04/10/2021 - 09/10/2021 | _In progress_ |
+
+## Authors
+
+- German Vechtomov
+- Alexey Posikera
+- Bogdan Kondratev
+- Dmitrii Chermnykh
